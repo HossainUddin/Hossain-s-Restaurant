@@ -5,44 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hossain's Restaurant — Bangladeshi Dining in Lalbagh, Dhaka</title>
 <meta name="description" content="Hossain's Restaurant in Lalbagh, Dhaka — kacchi biryani, tandoori kebab, beef bhuna and homestyle Bangladeshi favourites, cooked fresh by master chefs. Book a table online.">
-<meta name="theme-color" content="#161009">
+<meta name="theme-color" content="#0b2a20">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hossain's Restaurant — Bangladeshi Dining in Lalbagh, Dhaka">
 <meta property="og:description" content="Kacchi biryani, tandoori kebab, beef bhuna and homestyle favourites — cooked fresh, served with love.">
-<meta property="og:image" content="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_1000,h_525,c_fill,restaurant/food-8">
+<meta property="og:image" content="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill/restaurant/food-8">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23161009'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23e8a33d' font-family='Georgia,serif'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#161009; --ink2:#211809; --cream:#faf6ee; --cream2:#f3ead9;
-  --saffron:#e8a33d; --saffron2:#c97f1e; --green:#1e4d3a; --muted:#6f6353;
-  --line:rgba(22,16,9,.12); --radius:20px;
-  --shadow:0 24px 50px -18px rgba(22,16,9,.35);
+  --ink:#0b2a20; --ink2:#123a2c; --cream:#f7f1e3; --cream2:#ece0c8;
+  --saffron:#c9a24b; --saffron2:#9a7a2e; --green:#14532d; --muted:#5c6a5e;
+  --line:rgba(11,42,32,.15); --radius:20px;
+  --shadow:0 24px 50px -18px rgba(11,42,32,.38);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weight:600}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;line-height:1.12;font-weight:600}
 .wrap{width:min(1180px,92%);margin-inline:auto}
 .eyebrow{display:inline-flex;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--saffron2)}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--saffron)}
-.section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.section{padding:clamp(4rem,8vw,6.5rem) 0}
+section[id],footer[id]{scroll-margin-top:82px}
 .section-head{max-width:640px;margin-bottom:3rem}
 .section-head.center{margin-inline:auto;text-align:center}
 .section-head.center .eyebrow::after{content:"";width:34px;height:2px;background:var(--saffron)}
 .section-head h2{font-size:clamp(2rem,4.5vw,3.1rem);margin:.7rem 0 .8rem}
 .section-head p{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--saffron);color:#241503;font-weight:700;
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--saffron);color:#0b2a20;font-weight:700;
   padding:.95rem 1.9rem;border-radius:999px;border:2px solid var(--saffron);cursor:pointer;font-size:.98rem;
   transition:transform .25s,background .25s,color .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px);background:var(--saffron2);border-color:var(--saffron2);color:#fff;box-shadow:0 16px 30px -12px rgba(201,127,30,.65)}
-.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(250,246,238,.55)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(247,241,227,.55)}
 .btn.ghost:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -50,13 +51,13 @@ h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weigh
 
 /* NAV */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:1.15rem 0}
-header.scrolled{background:rgba(22,16,9,.92);backdrop-filter:blur(14px);padding:.65rem 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+header.scrolled{background:rgba(11,42,32,.92);backdrop-filter:blur(14px);padding:.65rem 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.logo{display:flex;align-items:center;gap:.7rem;color:var(--cream);font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700}
-.logo .mark{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:#241503;display:grid;place-items:center;font-size:1.4rem;flex:none}
-.logo small{display:block;font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);font-weight:700}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--cream);font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700}
+.logo .mark{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:#0b2a20;display:grid;place-items:center;font-size:1.4rem;flex:none}
+.logo small{display:block;font-family:'Manrope',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);font-weight:700}
 .nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:rgba(250,246,238,.88);font-weight:500;font-size:.96rem;position:relative;padding:.3rem 0}
+.nav-links a{color:rgba(247,241,227,.88);font-weight:500;font-size:.96rem;position:relative;padding:.3rem 0}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--saffron);transition:width .3s}
 .nav-links a:hover{color:#fff}.nav-links a:hover::after{width:100%}
 .nav .btn{padding:.65rem 1.4rem}
@@ -74,25 +75,26 @@ header.scrolled{background:rgba(22,16,9,.92);backdrop-filter:blur(14px);padding:
 .hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .hero-slide.active img{animation:kenburns 7s ease forwards}
 @keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,12,5,.92) 8%,rgba(18,12,5,.62) 46%,rgba(18,12,5,.18) 78%),linear-gradient(to top,rgba(18,12,5,.75),transparent 40%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,24,17,.92) 8%,rgba(5,24,17,.62) 46%,rgba(5,24,17,.18) 78%),linear-gradient(to top,rgba(5,24,17,.75),transparent 40%)}
 .hero-content{position:relative;z-index:2;padding:9rem 0 7rem;max-width:680px}
 .hero .eyebrow{color:var(--saffron)}
 .hero h1{font-size:clamp(2.9rem,7.5vw,5.2rem);margin:1.1rem 0 1.2rem}
 .hero h1 em{color:var(--saffron);font-style:italic}
-.hero p{font-size:1.13rem;color:rgba(250,246,238,.85);max-width:540px;margin-bottom:2.2rem}
+.hero p{font-size:1.13rem;color:rgba(247,241,227,.85);max-width:540px;margin-bottom:2.2rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
 .hero-dots{position:absolute;z-index:3;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.55rem}
-.hero-dots button{width:34px;height:4px;border:0;border-radius:99px;background:rgba(250,246,238,.35);cursor:pointer;transition:.3s;padding:0}
+.hero-dots button{width:38px;height:22px;background-clip:content-box;padding:9px 0;border:0;border-radius:99px;background:rgba(247,241,227,.35);cursor:pointer;transition:.3s}
 .hero-dots button.active{background:var(--saffron);width:52px}
-.hero-badge{position:absolute;z-index:3;right:4%;bottom:5.5rem;background:rgba(250,246,238,.1);border:1px solid rgba(250,246,238,.25);
+.hero-badge{position:absolute;z-index:3;right:4%;bottom:5.5rem;background:rgba(247,241,227,.1);border:1px solid rgba(247,241,227,.25);
   backdrop-filter:blur(10px);border-radius:var(--radius);padding:1.1rem 1.4rem;text-align:center}
-.hero-badge b{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--saffron);display:block;line-height:1}
-.hero-badge span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,238,.85)}
+.hero-stats{display:none}
+.hero-badge b{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--saffron);display:block;line-height:1}
+.hero-badge span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,241,227,.85)}
 
 /* FEATURES */
 .features{margin-top:-3.4rem;position:relative;z-index:5}
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.feature{background:#fff;border-radius:var(--radius);padding:2.1rem 1.9rem;box-shadow:var(--shadow);border-top:4px solid transparent;transition:transform .35s,border-color .35s}
+.feature{background:#fffdf6;border-radius:var(--radius);padding:2.1rem 1.9rem;box-shadow:var(--shadow);border-top:4px solid transparent;transition:transform .35s,border-color .35s}
 .feature:hover{transform:translateY(-8px);border-top-color:var(--saffron)}
 .feature .icon{width:60px;height:60px;border-radius:18px;background:var(--cream2);display:grid;place-items:center;font-size:1.7rem;margin-bottom:1.1rem}
 .feature h3{font-size:1.35rem;margin-bottom:.5rem}
@@ -100,63 +102,71 @@ header.scrolled{background:rgba(22,16,9,.92);backdrop-filter:blur(14px);padding:
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
-.about-media{position:relative}
-.about-media img.main{border-radius:28px;aspect-ratio:4/4.4;object-fit:cover;width:100%;box-shadow:var(--shadow)}
-.about-media img.small{position:absolute;right:-1.2rem;bottom:-2rem;width:46%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:8px solid var(--cream);box-shadow:var(--shadow)}
+.about-media{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:.9rem}
+.about-media figure{position:relative;overflow:hidden;border-radius:22px;box-shadow:var(--shadow);min-height:0}
+.about-media figure.tall{grid-row:span 2}
+.about-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.about-media figure.tall img{aspect-ratio:auto;position:absolute;inset:0}
+.about-chip{position:absolute;left:1rem;bottom:1rem;background:rgba(11,42,32,.88);color:var(--cream);
+  border:1px solid rgba(201,162,75,.55);border-radius:14px;padding:.65rem 1rem;backdrop-filter:blur(6px)}
+.about-chip b{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--saffron);display:block;line-height:1.1}
+.about-chip span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
 .about-copy h2{font-size:clamp(2rem,4.5vw,3rem);margin:.7rem 0 1.1rem}
 .about-copy h2 em{color:var(--saffron2);font-style:italic}
 .about-copy p{color:var(--muted);margin-bottom:1rem}
-.stats{display:flex;gap:2.6rem;margin:2rem 0 2.3rem;flex-wrap:wrap}
-.stat b{font-family:'Fraunces',serif;font-size:2.9rem;color:var(--saffron2);line-height:1;display:block}
-.stat span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:2rem 0 2.3rem;border-block:1px solid var(--line);padding:1.4rem 0}
+.stat{padding:0 1.2rem;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:'Playfair Display',serif;font-size:2.7rem;color:var(--saffron2);line-height:1;display:block;margin-bottom:.35rem}
+.stat span{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45;display:block}
 
 /* MENU */
 .menu-sec{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
-.menu-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 85% -5%,rgba(232,163,61,.16),transparent 65%),radial-gradient(600px 340px at 5% 105%,rgba(30,77,58,.5),transparent 65%)}
+.menu-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 85% -5%,rgba(201,162,75,.16),transparent 65%),radial-gradient(600px 340px at 5% 105%,rgba(20,83,45,.55),transparent 65%)}
 .menu-sec .wrap{position:relative}
-.menu-sec .section-head p{color:rgba(250,246,238,.68)}
-.tabs{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
-.tab{background:transparent;color:rgba(250,246,238,.8);border:1.5px solid rgba(250,246,238,.28);padding:.75rem 1.8rem;
-  border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.3s}
+.menu-sec .section-head p{color:rgba(247,241,227,.68)}
+.tabs{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.6rem}
+.tab{background:transparent;color:rgba(247,241,227,.85);border:1.5px solid rgba(247,241,227,.3);padding:.8rem 1.9rem;min-height:56px;
+  border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.3s}
 .tab small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);font-weight:700}
 .tab:hover{border-color:var(--saffron);color:#fff}
-.tab.active{background:var(--saffron);border-color:var(--saffron);color:#241503}
-.tab.active small{color:#7a4d08}
-.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem 2.6rem}
-.dish{display:flex;gap:1.2rem;align-items:center;background:rgba(250,246,238,.045);border:1px solid rgba(250,246,238,.09);
-  border-radius:var(--radius);padding:1rem;transition:transform .3s,background .3s,border-color .3s}
-.dish:hover{transform:translateY(-4px);background:rgba(250,246,238,.09);border-color:rgba(232,163,61,.45)}
-.dish img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
-.dish h3{font-size:1.22rem;display:flex;align-items:baseline;gap:.7rem}
-.dish h3 .dots{flex:1;border-bottom:2px dotted rgba(232,163,61,.5);min-width:18px}
-.dish .price{color:var(--saffron);font-family:'Fraunces',serif;font-size:1.3rem;white-space:nowrap}
-.dish p{color:rgba(250,246,238,.66);font-size:.92rem;margin-top:.25rem}
+.tab.active{background:var(--saffron);border-color:var(--saffron);color:#0b2a20}
+.tab.active small{color:#66500f}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.15rem}
+.dish{display:flex;gap:1.15rem;align-items:center;background:rgba(247,241,227,.05);border:1px solid rgba(247,241,227,.1);
+  border-radius:var(--radius);padding:1rem 1.1rem;min-height:132px;transition:transform .3s,background .3s,border-color .3s}
+.dish:hover{transform:translateY(-4px);background:rgba(247,241,227,.09);border-color:rgba(201,162,75,.45)}
+.dish img{width:100px;height:100px;aspect-ratio:1;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.dish h3{font-size:1.18rem;display:flex;align-items:baseline;gap:.7rem;line-height:1.25}
+.dish h3 .dots{flex:1;border-bottom:2px dotted rgba(201,162,75,.5);min-width:18px}
+.dish .price{color:#0b2a20;background:var(--saffron);font-family:'Manrope',sans-serif;font-weight:800;font-size:.95rem;white-space:nowrap;padding:.22rem .65rem;border-radius:999px}
+.dish p{color:rgba(247,241,227,.66);font-size:.92rem;margin-top:.25rem}
 .dish .tag{display:inline-block;margin-top:.45rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--saffron);border:1px solid rgba(232,163,61,.5);padding:.16rem .6rem;border-radius:999px}
-.menu-note{text-align:center;margin-top:2.6rem;color:rgba(250,246,238,.6);font-size:.94rem}
+  color:var(--saffron);border:1px solid rgba(201,162,75,.5);padding:.16rem .6rem;border-radius:999px}
+.menu-note{text-align:center;margin-top:2.6rem;color:rgba(247,241,227,.6);font-size:.94rem}
 
 /* RESERVATION */
 .reserve-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
 .reserve-media{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
 .reserve-media img{width:100%;height:100%;min-height:520px;object-fit:cover}
 .reserve-media figcaption{position:absolute;inset:auto 0 0;padding:2.6rem 2rem 1.8rem;color:var(--cream);
-  background:linear-gradient(to top,rgba(18,12,5,.88),transparent)}
-.reserve-media figcaption b{font-family:'Fraunces',serif;font-size:1.6rem;display:block}
+  background:linear-gradient(to top,rgba(5,24,17,.88),transparent)}
+.reserve-media figcaption b{font-family:'Playfair Display',serif;font-size:1.6rem;display:block}
 .reserve-copy h2{font-size:clamp(2rem,4.5vw,3rem);margin:.7rem 0 1rem}
 .reserve-copy>p{color:var(--muted);margin-bottom:2rem}
 form.book{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .field{display:flex;flex-direction:column;gap:.35rem}
 .field.full{grid-column:1/-1}
 .field label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.field input,.field select,.field textarea{font:inherit;padding:.9rem 1.05rem;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.field input,.field select,.field textarea{font:inherit;padding:.9rem 1.05rem;border:1.5px solid var(--line);border-radius:14px;background:#fffdf6;color:var(--ink);width:100%}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--saffron);border-color:transparent}
-.form-msg{display:none;margin-top:1.2rem;background:#e9f4ec;border:1px solid #bfe0cb;color:var(--green);
+.form-msg{display:none;margin-top:1.2rem;background:#e6f0e4;border:1px solid #bfe0cb;color:var(--green);
   padding:1rem 1.2rem;border-radius:14px;font-weight:600}
 .form-msg.show{display:block}
 
 /* CHEFS */
 .chefs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
-.chef{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px -20px rgba(22,16,9,.3);text-align:center;transition:transform .35s}
+.chef{background:#fffdf6;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px -20px rgba(11,42,32,.3);text-align:center;transition:transform .35s}
 .chef:hover{transform:translateY(-8px)}
 .chef .ph{overflow:hidden}
 .chef img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
@@ -168,33 +178,34 @@ form.book{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .testi-sec{background:var(--cream2)}
 .testi-viewport{overflow:hidden;border-radius:28px}
 .testi-track{display:flex;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-.testi{min-width:100%;background:#fff;padding:clamp(2.4rem,5vw,3.6rem);text-align:center}
+.testi{min-width:100%;background:#fffdf6;padding:clamp(2.4rem,5vw,3.6rem);text-align:center}
 .testi .stars{color:var(--saffron);letter-spacing:.35em;font-size:1.05rem}
-.testi blockquote{font-family:'Fraunces',serif;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:760px;margin:1.2rem auto 1.8rem;font-style:italic}
+.testi blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:760px;margin:1.2rem auto 1.8rem;font-style:italic}
 .testi img{width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--saffron)}
 .testi b{display:block}
 .testi span{color:var(--muted);font-size:.9rem}
 .testi-nav{display:flex;gap:.7rem;justify-content:center;margin-top:1.6rem}
-.testi-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;transition:.3s}
+.testi-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fffdf6;cursor:pointer;font-size:1.1rem;transition:.3s}
 .testi-nav button:hover{background:var(--saffron);border-color:var(--saffron)}
 
 /* FOOTER */
-footer{background:var(--ink);color:rgba(250,246,238,.78);padding:5rem 0 0}
+footer{background:var(--ink);color:rgba(247,241,227,.78);padding:5rem 0 0}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:2.6rem;padding-bottom:3.5rem}
 footer h3{color:var(--cream);font-size:1.25rem;margin-bottom:1.2rem}
 footer ul{list-style:none;display:grid;gap:.65rem}
+footer ul a{display:inline-block;padding:.32rem 0}
 footer ul a:hover{color:var(--saffron)}
 .footer-brand p{margin:1rem 0 1.4rem;max-width:300px}
 .socials{display:flex;gap:.7rem}
-.socials a{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(250,246,238,.3);display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:.3s}
-.socials a:hover{background:var(--saffron);color:#241503;border-color:var(--saffron);transform:translateY(-3px)}
+.socials a{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(247,241,227,.3);display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:.3s}
+.socials a:hover{background:var(--saffron);color:#0b2a20;border-color:var(--saffron);transform:translateY(-3px)}
 .news-form{display:flex;gap:.6rem;margin-top:1rem}
-.news-form input{flex:1;min-width:0;font:inherit;padding:.85rem 1.05rem;border-radius:999px;border:1.5px solid rgba(250,246,238,.25);background:rgba(250,246,238,.06);color:var(--cream)}
-.news-form input::placeholder{color:rgba(250,246,238,.45)}
+.news-form input{flex:1;min-width:0;font:inherit;padding:.85rem 1.05rem;border-radius:999px;border:1.5px solid rgba(247,241,227,.25);background:rgba(247,241,227,.06);color:var(--cream)}
+.news-form input::placeholder{color:rgba(247,241,227,.45)}
 .news-form button{flex:none}
-.footer-bottom{border-top:1px solid rgba(250,246,238,.14);padding:1.5rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+.footer-bottom{border-top:1px solid rgba(247,241,227,.14);padding:1.5rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
 .to-top{position:fixed;right:1.3rem;bottom:1.3rem;z-index:40;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;
-  background:var(--saffron);color:#241503;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:.35s}
+  background:var(--saffron);color:#0b2a20;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:.35s}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 
 @media(max-width:980px){
@@ -204,17 +215,35 @@ footer ul a:hover{color:var(--saffron)}
   .chefs-grid{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
   .hero-badge{display:none}
-  .about-media img.small{right:.6rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;max-width:520px;
+    border-top:1px solid rgba(247,241,227,.28);padding-top:1.3rem}
+  .hero-stats div{text-align:left;padding-right:.8rem}
+  .hero-stats div+div{border-left:1px solid rgba(247,241,227,.22);padding-left:1rem}
+  .hero-stats b{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--saffron);display:block;line-height:1.1}
+  .hero-stats span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,241,227,.8);font-weight:700}
 }
 @media(max-width:760px){
-  .nav-links{position:fixed;inset:0;background:rgba(22,16,9,.97);flex-direction:column;align-items:center;justify-content:center;
+  .nav-links{position:fixed;inset:0;background:rgba(11,42,32,.97);flex-direction:column;align-items:center;justify-content:center;
     gap:1.7rem;font-size:1.3rem;opacity:0;pointer-events:none;transition:opacity .35s}
   .nav-links.open{opacity:1;pointer-events:auto}
-  .nav-links a{font-family:'Fraunces',serif;font-size:1.6rem}
+  .nav-links a{font-family:'Playfair Display',serif;font-size:1.6rem}
   .burger{display:block}
   .nav .btn{display:none}
   form.book{grid-template-columns:1fr}
-  .dish img{width:84px;height:84px}
+  .dish{gap:.95rem;padding:.9rem;min-height:118px}
+  .dish img{width:82px;height:82px;border-radius:14px}
+  .dish h3{font-size:1.05rem}
+  .dish h3 .dots{display:none}
+  .dish p{font-size:.88rem}
+  .tabs{flex-wrap:nowrap;gap:.5rem}
+  .tab{flex:1;padding:.7rem .3rem;font-size:.95rem}
+  .about-media{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+  .about-media figure.tall{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+  .stat{padding:0 .5rem}
+  .stat b{font-size:2.1rem}
+  .section-head{margin-bottom:2.2rem}
+  .hero h1{font-size:2.65rem}
+  .hero-content{padding-bottom:5.5rem}
   .footer-grid{grid-template-columns:1fr}
   .chefs-grid{grid-template-columns:1fr 1fr;gap:1rem}
   .hero-content{padding-top:7.5rem}
@@ -259,6 +288,11 @@ footer ul a:hover{color:var(--saffron)}
         <a class="btn" href="#booking">Book a Table →</a>
         <a class="btn ghost" href="#menu">Explore the Menu</a>
       </div>
+      <div class="hero-stats" aria-label="Restaurant highlights">
+        <div><b>15+</b><span>Years of flavour</span></div>
+        <div><b>50+</b><span>Popular dishes</span></div>
+        <div><b>4</b><span>Master chefs</span></div>
+      </div>
     </div>
   </div>
   <div class="hero-badge"><b>15+</b><span>Years of flavour</span></div>
@@ -278,8 +312,10 @@ footer ul a:hover{color:var(--saffron)}
 <section class="section" id="about">
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <img class="main" src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_72,w_820,h_902,c_fill/restaurant/about" alt="Inside Hossain's Restaurant — warm dining space and signature dishes" loading="lazy">
-      <img class="small" src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_500,h_500,c_fill/restaurant/food-3" alt="A signature dish plated fresh from the kitchen" loading="lazy">
+      <figure class="tall"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_auto,w_0.5,h_0.5,c_crop,g_north_west/w_700,h_980,c_fill/restaurant/about" alt="Inside Hossain's Restaurant — warm dining space" loading="lazy">
+        <figcaption class="about-chip"><b>15+ Years</b><span>Serving Lalbagh</span></figcaption></figure>
+      <figure><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_auto,w_0.5,h_0.5,c_crop,g_north_east/w_560,h_420,c_fill/restaurant/about" alt="Signature dishes served at Hossain's Restaurant" loading="lazy"></figure>
+      <figure><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_auto,w_0.5,h_0.5,c_crop,g_south_east/w_560,h_420,c_fill/restaurant/about" alt="Guests enjoying dinner at Hossain's Restaurant" loading="lazy"></figure>
     </div>
     <div class="about-copy reveal">
       <span class="eyebrow">About Us</span>
@@ -432,34 +468,34 @@ footer ul a:hover{color:var(--saffron)}
 const CLD = "https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_400,h_400,c_fill/restaurant/";
 const MENU = {
   breakfast: [
-    ["Paratha & Dal Fry", 120, "Flaky layered paratha with slow-cooked dal and a green chilli kick.", "food-2", "Morning favourite"],
-    ["Beef Tehari Breakfast", 220, "Fragrant mustard-oil rice with tender beef — old Dhaka's beloved start.", "food-4", ""],
-    ["Chicken Soup & Naan", 180, "Clear, peppery chicken soup with a soft butter naan for dipping.", "food-6", ""],
-    ["Egg Bhurji Platter", 150, "Spiced scrambled eggs, paratha and a cup of doodh cha.", "food-7", ""],
-    ["Khichuri & Begun Bhaja", 170, "Comforting mung dal khichuri with crisp fried brinjal.", "food-9", ""],
-    ["Chicken Burger", 250, "Crispy fried chicken, house sauce and fresh salad in a toasted bun.", "food-10", "Kids love it"],
-    ["Halim Bowl", 200, "Slow-stirred beef and lentil halim, finished with ginger and lemon.", "food-3", ""],
-    ["Doodh Cha & Toast", 80, "Thick milk tea with buttered toast — simple, perfect.", "food-5", ""]
+    ["Khichuri & Kebab Platter", 220, "Golden khichuri with shami kebab, egg and salad — a proper old-Dhaka morning.", "food-3", "Morning favourite"],
+    ["Beef Bhuna & Paratha", 260, "Dark, slow-cooked beef bhuna with flaky layered paratha.", "food-2", ""],
+    ["Chicken Chowmein", 200, "Wok-tossed noodles with chicken, egg and crunchy vegetables.", "food-6", ""],
+    ["Crispy Prawn Fry", 320, "Golden fried prawns with a tangy house dip.", "food-7", "Chef's special"],
+    ["Shami Kebab & Doodh Cha", 180, "Hand-shaped beef shami kebabs with a cup of thick milk tea.", "food-10", ""],
+    ["Chicken Sizzling & Naan", 300, "Sizzling chicken strips with peppers, onion and soft naan.", "food-1", ""],
+    ["Palak Curry & Naan", 190, "Creamy spinach curry swirled with fresh cream, butter naan.", "food-5", "Vegetarian"],
+    ["Chicken Rezala & Luchi", 320, "Silky white rezala gravy with puffy luchi.", "food-4", ""]
   ],
   lunch: [
-    ["Mutton Kacchi Biryani", 450, "Sealed-handi kacchi with saffron rice, potato and borhani on the side.", "food-4", "Signature"],
-    ["Chicken Biryani", 320, "Fragrant polao rice layered with spiced chicken and crispy onions.", "food-2", ""],
-    ["Beef Bhuna & Polao", 380, "Dark, rich beef bhuna cooked down for hours, with ghee polao.", "food-9", "Chef's pride"],
-    ["Chicken Roast Platter", 350, "Old-Dhaka style chicken roast with polao, salad and firni.", "food-8", ""],
+    ["Mutton Kacchi Biryani", 450, "Sealed-handi kacchi with saffron rice, kebab, egg and borhani on the side.", "food-3", "Signature"],
+    ["Beef Bhuna & Polao", 380, "Dark, rich beef bhuna cooked down for hours, with ghee polao.", "food-2", "Chef's pride"],
+    ["Chicken Rezala Platter", 350, "Creamy chicken rezala with polao, salad and firni.", "food-4", ""],
     ["Palak Paneer & Naan", 280, "Creamy spinach curry swirled with fresh cream, butter naan.", "food-5", "Vegetarian"],
     ["Chicken Stir-Fry", 300, "Wok-tossed chicken, peppers and onions with a herby finish.", "food-1", ""],
-    ["Morog Polao", 340, "Delicate chicken polao with egg, kebab and salad — a classic.", "food-6", ""],
-    ["Beef Tehari", 300, "Mustard-oil tehari with beef, potato and green chilli heat.", "food-10", ""]
+    ["Chicken Chowmein", 240, "Smoky hakka noodles with chicken, egg and vegetables.", "food-6", ""],
+    ["Tandoori Chicken Lunch", 380, "Charcoal tandoori chicken with naan, onion and mint chutney.", "food-8", "From the tandoor"],
+    ["Shami Kebab Platter", 290, "Beef shami kebabs with salad and three house sauces.", "food-10", ""]
   ],
   dinner: [
     ["Tandoori Chicken (Half)", 420, "Charcoal-smoked tandoori with onion, lemon and mint chutney.", "food-8", "From the tandoor"],
-    ["Beef Seekh Kebab", 360, "Hand-minced beef kebab, smoky and juicy, with naan.", "food-3", ""],
-    ["Chicken Tikka Kebab", 330, "Yoghurt-marinated tikka pieces grilled over real charcoal.", "food-1", ""],
-    ["Mutton Rezala & Naan", 480, "Silky white rezala gravy, tender mutton, butter naan.", "food-9", "Signature"],
-    ["Family Kacchi (Serves 4)", 1600, "A full handi of mutton kacchi with borhani and salad for the table.", "food-4", "Family"],
-    ["Grill Platter", 950, "Tandoori, tikka and seekh kebab together — made for sharing.", "food-10", "Sharing"],
-    ["Chicken Chaap & Luchi", 320, "Rich chicken chaap with puffy luchi, an evening classic.", "food-6", ""],
-    ["Firni & Borhani Combo", 150, "Chilled firni and spicy borhani to finish the meal right.", "food-7", "Dessert"]
+    ["Beef Shami Kebab", 320, "Hand-shaped beef kebabs, crisp outside, juicy inside, with naan.", "food-10", ""],
+    ["Chicken Tikka Sizzling", 340, "Sizzling tikka strips with peppers and onion, served hot.", "food-1", ""],
+    ["Mutton Rezala & Naan", 480, "Silky white rezala gravy, tender mutton, butter naan.", "food-4", "Signature"],
+    ["Family Kacchi (Serves 4)", 1600, "A full handi of mutton kacchi with kebab, egg, borhani and salad.", "food-3", "Family"],
+    ["Chicken Chilli Dry", 330, "Dry chilli chicken with peppers — spicy, glossy, addictive.", "food-9", "Spicy"],
+    ["Crispy Prawn Fry", 380, "Golden fried prawns with a tangy house dip, made for sharing.", "food-7", "Sharing"],
+    ["Beef Bhuna & Naan", 390, "Our slow beef bhuna with butter naan to mop up every drop.", "food-2", ""]
   ]
 };
 const grid = document.getElementById('menuGrid');
@@ -563,5 +599,6 @@ document.getElementById('newsForm').addEventListener('submit', e => {
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<!-- polish-v2: emerald-gold theme, about/menu/hero mobile fixes -->
 </body>
 </html>
