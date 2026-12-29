@@ -1,942 +1,567 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hossain's Restaurant</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <!-- FontAwesome -->
-    <script src="https://kit.fontawesome.com/bf2801c933.js" crossorigin="anonymous"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hossain's Restaurant — Bangladeshi Dining in Lalbagh, Dhaka</title>
+<meta name="description" content="Hossain's Restaurant in Lalbagh, Dhaka — kacchi biryani, tandoori kebab, beef bhuna and homestyle Bangladeshi favourites, cooked fresh by master chefs. Book a table online.">
+<meta name="theme-color" content="#161009">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hossain's Restaurant — Bangladeshi Dining in Lalbagh, Dhaka">
+<meta property="og:description" content="Kacchi biryani, tandoori kebab, beef bhuna and homestyle favourites — cooked fresh, served with love.">
+<meta property="og:image" content="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_1000,h_525,c_fill,restaurant/food-8">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23161009'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23e8a33d' font-family='Georgia,serif'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161009; --ink2:#211809; --cream:#faf6ee; --cream2:#f3ead9;
+  --saffron:#e8a33d; --saffron2:#c97f1e; --green:#1e4d3a; --muted:#6f6353;
+  --line:rgba(22,16,9,.12); --radius:20px;
+  --shadow:0 24px 50px -18px rgba(22,16,9,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weight:600}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--saffron2)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--saffron)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.section-head{max-width:640px;margin-bottom:3rem}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .eyebrow::after{content:"";width:34px;height:2px;background:var(--saffron)}
+.section-head h2{font-size:clamp(2rem,4.5vw,3.1rem);margin:.7rem 0 .8rem}
+.section-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--saffron);color:#241503;font-weight:700;
+  padding:.95rem 1.9rem;border-radius:999px;border:2px solid var(--saffron);cursor:pointer;font-size:.98rem;
+  transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);background:var(--saffron2);border-color:var(--saffron2);color:#fff;box-shadow:0 16px 30px -12px rgba(201,127,30,.65)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(250,246,238,.55)}
+.btn.ghost:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-    <!-- Slick CSS -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
-    />
+/* NAV */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:1.15rem 0}
+header.scrolled{background:rgba(22,16,9,.92);backdrop-filter:blur(14px);padding:.65rem 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--cream);font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700}
+.logo .mark{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:#241503;display:grid;place-items:center;font-size:1.4rem;flex:none}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);font-weight:700}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(250,246,238,.88);font-weight:500;font-size:.96rem;position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--saffron);transition:width .3s}
+.nav-links a:hover{color:#fff}.nav-links a:hover::after{width:100%}
+.nav .btn{padding:.65rem 1.4rem}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:60}
+.burger span{display:block;width:26px;height:2px;background:var(--cream);margin:6px auto;transition:.35s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-    <!-- Style Css -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-  </head>
-  <body id="top">
-    <div class="container mx-auto">
-      <div class="bg-white">
-        <!-- Navbar Section -->
-        <nav class="navbar black-color-bg white-color navbar-expand-lg border-bottom border-body fs-5 py-4 px-3 position-fixed fixed-top shadow-lg p-3 mb-5 ">
-          <div class="container-fluid container">
-            <a class="navbar-text fs-5" href="#">
-              <img style="width: 50px" src="assets/images/logo.png" alt="" />Hossain's Restaurant</a
-            >
-            <button
-              class="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarNavDropdown"
-              aria-controls="navbarNavDropdown"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end gap-2" id="navbarNavDropdown">
-              <ul class="navbar-nav align-items-center">
-                <li class="nav-item fs-5">
-                  <a class="nav-link active" aria-current="page" href="index.html#top">Home</a>
-                </li>
-                <li class="nav-item fs-5">
-                  <a class="nav-link" href="index.html#about">About</a>
-                </li>
-                <li class="nav-item fs-5">
-                  <a class="nav-link" href="index.html#service">Service</a>
-                </li>
-                <li class="nav-item fs-5">
-                  <a class="nav-link" href="index.html#menu">Menu</a>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fs-5"
-                    href="#"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false"
-                  >
-                    Pages
-                  </a>
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item fs-5" href="index.html#contact">Booking</a></li>
-                    <li><a class="dropdown-item fs-5" href="index.html#team">Our Team</a></li>
-                    <li><a class="dropdown-item fs-5" href="index.html#feedback">Testimonial</a></li>
-                  </ul>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link fs-5" href="index.html#contact">Contact</a>
-                </li>
-                <button class="ms-3 border border-0 py-1 px-3 fs-5 my-btn fst-text">Book A Table</button>
-              </ul>
-            </div>
-          </div>
-        </nav>
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:var(--cream);overflow:hidden;background:var(--ink)}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.hero-slide.active img{animation:kenburns 7s ease forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,12,5,.92) 8%,rgba(18,12,5,.62) 46%,rgba(18,12,5,.18) 78%),linear-gradient(to top,rgba(18,12,5,.75),transparent 40%)}
+.hero-content{position:relative;z-index:2;padding:9rem 0 7rem;max-width:680px}
+.hero .eyebrow{color:var(--saffron)}
+.hero h1{font-size:clamp(2.9rem,7.5vw,5.2rem);margin:1.1rem 0 1.2rem}
+.hero h1 em{color:var(--saffron);font-style:italic}
+.hero p{font-size:1.13rem;color:rgba(250,246,238,.85);max-width:540px;margin-bottom:2.2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-dots{position:absolute;z-index:3;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.55rem}
+.hero-dots button{width:34px;height:4px;border:0;border-radius:99px;background:rgba(250,246,238,.35);cursor:pointer;transition:.3s;padding:0}
+.hero-dots button.active{background:var(--saffron);width:52px}
+.hero-badge{position:absolute;z-index:3;right:4%;bottom:5.5rem;background:rgba(250,246,238,.1);border:1px solid rgba(250,246,238,.25);
+  backdrop-filter:blur(10px);border-radius:var(--radius);padding:1.1rem 1.4rem;text-align:center}
+.hero-badge b{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--saffron);display:block;line-height:1}
+.hero-badge span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,246,238,.85)}
 
-        <!-- Hero Section -->
-        <section class="hero py-5 ">
-          <!-- Carousel -->
-          <div id="carouselExampleRide" class="carousel slide pt-5" data-bs-ride="true">
-            <div class="carousel-inner pt-2">
-              <div class="carousel-item active">
-                <img src="assets/images/main1bn.png" class="d-block w-100" alt="Banner-image-1" />
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/main2bn.png" class="d-block w-100" alt="Banner-image-2" />
-              </div>
-              <div class="carousel-item">
-                <img src="assets/images/main3bn.png" class="d-block w-100" alt="Banner-image-3" />
-              </div>
-            </div>
-            <button
-              class="carousel-control-prev"
-              type="button"
-              data-bs-target="#carouselExampleRide"
-              data-bs-slide="prev"
-            >
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button
-              class="carousel-control-next"
-              type="button"
-              data-bs-target="#carouselExampleRide"
-              data-bs-slide="next"
-            >
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-        </section>
+/* FEATURES */
+.features{margin-top:-3.4rem;position:relative;z-index:5}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feature{background:#fff;border-radius:var(--radius);padding:2.1rem 1.9rem;box-shadow:var(--shadow);border-top:4px solid transparent;transition:transform .35s,border-color .35s}
+.feature:hover{transform:translateY(-8px);border-top-color:var(--saffron)}
+.feature .icon{width:60px;height:60px;border-radius:18px;background:var(--cream2);display:grid;place-items:center;font-size:1.7rem;margin-bottom:1.1rem}
+.feature h3{font-size:1.35rem;margin-bottom:.5rem}
+.feature p{color:var(--muted);font-size:.96rem}
 
-        <!-- Restaurant Section -->
-        <section id="service">
-          <!-- Restaurant Info -->
-          <div class="res-info py-5">
-            <div class="row justify-content-center row-cols-1 row-cols-md-2 row-cols-lg-3 gap-4">
-              <div class="col my-sm-4 px-5 shadow-lg">
-                <img class="img-fluid my-4" src="assets/images/icons/icon-1.png" alt="" />
-                <h3 class="fs-3 trd-text">Master Chefs</h3>
-                <p class="fs-6">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, nemo!</p>
-              </div>
-              <div class="col my-sm-4 px-5 shadow-lg">
-                <img class="img-fluid my-4" src="assets/images/icons/icon-2.png" alt="" />
-                <h3 class="fs-3 trd-text">Quality Food</h3>
-                <p class="fs-6">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, nemo!</p>
-              </div>
-              <div class="col my-sm-4 px-5 shadow-lg">
-                <img class="img-fluid my-4" src="assets/images/icons/icon-3.png" alt="" />
-                <h3 class="fs-3 trd-text">24/7 Service</h3>
-                <p class="fs-6">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, nemo!</p>
-              </div>
-            </div>
-          </div>
-        </section>
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.about-media{position:relative}
+.about-media img.main{border-radius:28px;aspect-ratio:4/4.4;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.about-media img.small{position:absolute;right:-1.2rem;bottom:-2rem;width:46%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:8px solid var(--cream);box-shadow:var(--shadow)}
+.about-copy h2{font-size:clamp(2rem,4.5vw,3rem);margin:.7rem 0 1.1rem}
+.about-copy h2 em{color:var(--saffron2);font-style:italic}
+.about-copy p{color:var(--muted);margin-bottom:1rem}
+.stats{display:flex;gap:2.6rem;margin:2rem 0 2.3rem;flex-wrap:wrap}
+.stat b{font-family:'Fraunces',serif;font-size:2.9rem;color:var(--saffron2);line-height:1;display:block}
+.stat span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
-        <!-- About Section -->
-        <section id="about">
-          <!-- About Info -->
-          <div class="about row justify-content-center row-cols-1 row-cols-lg-2 my-5">
-            <div class="col mt-5">
-              <img class="img-fluid" src="assets/images/about-banner.png" alt="" />
-            </div>
-            <div class="col text-start mx-auto my-auto px-5 mb-5">
-              <h4 class="snd-text">About Us</h4>
-              <h2 class="trd-text fs-1">Welcome to <img style="width: 50px" src="assets/images/logo.png" alt="" /> Hossain's Restaurant</h2>
-              <p class="py-2">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam hic harum maiores quis quo nesciunt,
-                earum voluptatem deserunt rem in.
-              </p>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus sunt dolorem quaerat nobis saepe.
-              </p>
-              <div class="d-flex gap-5">
-                <div class="d-flex ps-2">
-                  <h3 class="fs-1 trd-text">15</h3>
-                  <span class="fs-6 ps-3 pt-2">
-                    Years of <br />
-                    <strong>EXPERIENCE</strong>
-                  </span>
-                </div>
-                <div class="d-flex ps-2">
-                  <h3 class="fs-1 trd-text">50</h3>
-                  <span class="fs-6 ps-3 pt-2">
-                    Popular <br />
-                    <strong>MASTER CHEFS</strong>
-                  </span>
-                </div>
-              </div>
-              <button class="px-4 py-3 mt-5 fs-5 border-0 my-btn">READ MORE</button>
-            </div>
-          </div>
-        </section>
+/* MENU */
+.menu-sec{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.menu-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 85% -5%,rgba(232,163,61,.16),transparent 65%),radial-gradient(600px 340px at 5% 105%,rgba(30,77,58,.5),transparent 65%)}
+.menu-sec .wrap{position:relative}
+.menu-sec .section-head p{color:rgba(250,246,238,.68)}
+.tabs{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.tab{background:transparent;color:rgba(250,246,238,.8);border:1.5px solid rgba(250,246,238,.28);padding:.75rem 1.8rem;
+  border-radius:999px;font:inherit;font-weight:600;cursor:pointer;transition:.3s}
+.tab small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);font-weight:700}
+.tab:hover{border-color:var(--saffron);color:#fff}
+.tab.active{background:var(--saffron);border-color:var(--saffron);color:#241503}
+.tab.active small{color:#7a4d08}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem 2.6rem}
+.dish{display:flex;gap:1.2rem;align-items:center;background:rgba(250,246,238,.045);border:1px solid rgba(250,246,238,.09);
+  border-radius:var(--radius);padding:1rem;transition:transform .3s,background .3s,border-color .3s}
+.dish:hover{transform:translateY(-4px);background:rgba(250,246,238,.09);border-color:rgba(232,163,61,.45)}
+.dish img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
+.dish h3{font-size:1.22rem;display:flex;align-items:baseline;gap:.7rem}
+.dish h3 .dots{flex:1;border-bottom:2px dotted rgba(232,163,61,.5);min-width:18px}
+.dish .price{color:var(--saffron);font-family:'Fraunces',serif;font-size:1.3rem;white-space:nowrap}
+.dish p{color:rgba(250,246,238,.66);font-size:.92rem;margin-top:.25rem}
+.dish .tag{display:inline-block;margin-top:.45rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--saffron);border:1px solid rgba(232,163,61,.5);padding:.16rem .6rem;border-radius:999px}
+.menu-note{text-align:center;margin-top:2.6rem;color:rgba(250,246,238,.6);font-size:.94rem}
 
-        <!-- Food Menu Section -->
-        <section id="menu" class="food-menu text-center pt-3">
-          <!-- Food Menu -->
-          <h4 class="snd-text mt-5">Food Menu</h4>
-          <h2 class="trd-text fs-1">Most Popular Items</h2>
+/* RESERVATION */
+.reserve-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.reserve-media{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.reserve-media img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.reserve-media figcaption{position:absolute;inset:auto 0 0;padding:2.6rem 2rem 1.8rem;color:var(--cream);
+  background:linear-gradient(to top,rgba(18,12,5,.88),transparent)}
+.reserve-media figcaption b{font-family:'Fraunces',serif;font-size:1.6rem;display:block}
+.reserve-copy h2{font-size:clamp(2rem,4.5vw,3rem);margin:.7rem 0 1rem}
+.reserve-copy>p{color:var(--muted);margin-bottom:2rem}
+form.book{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;padding:.9rem 1.05rem;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--saffron);border-color:transparent}
+.form-msg{display:none;margin-top:1.2rem;background:#e9f4ec;border:1px solid #bfe0cb;color:var(--green);
+  padding:1rem 1.2rem;border-radius:14px;font-weight:600}
+.form-msg.show{display:block}
 
-          <div class="d-flex flex-column justify-content-center my-4">
-            <ul class="nav nav-pills py-4 d-flex justify-content-center gap-3" id="pills-tab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link active text-start d-flex gap-3 pt-3"
-                  id="pills-home-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#pills-home"
-                  type="button"
-                  role="tab"
-                  aria-controls="pills-home"
-                  aria-selected="true"
-                >
-                  <img
-                    class="img-fluid mx-auto pb-1"
-                    style="width: 34px"
-                    src="assets/images/tab-icon/coffee-cup.png"
-                    alt=""
-                  />
-                  <p class="fst-text">
-                    Popular <br />
-                    <strong>Breakfast</strong>
-                  </p>
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link text-start d-flex gap-3 pt-3"
-                  id="pills-profile-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#pills-profile"
-                  type="button"
-                  role="tab"
-                  aria-controls="pills-profile"
-                  aria-selected="false"
-                >
-                  <img
-                    class="img-fluid mx-auto pb-1"
-                    style="width: 34px"
-                    src="assets/images/tab-icon/burger.png"
-                    alt=""
-                  />
-                  <p class="fst-text">
-                    Spaecial <br />
-                    <strong>Lunch</strong>
-                  </p>
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link text-start d-flex gap-3 pt-3"
-                  id="pills-contact-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#pills-contact"
-                  type="button"
-                  role="tab"
-                  aria-controls="pills-contact"
-                  aria-selected="false"
-                >
-                  <img
-                    class="img-fluid mx-auto pb-1"
-                    style="width: 34px"
-                    src="assets/images/tab-icon/dinner.png"
-                    alt=""
-                  />
-                  <p class="fst-text">
-                    Lovely <br />
-                    <strong>Dinner</strong>
-                  </p>
-                </button>
-              </li>
-            </ul>
+/* CHEFS */
+.chefs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.chef{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px -20px rgba(22,16,9,.3);text-align:center;transition:transform .35s}
+.chef:hover{transform:translateY(-8px)}
+.chef .ph{overflow:hidden}
+.chef img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.chef:hover img{transform:scale(1.08)}
+.chef h3{font-size:1.25rem;margin:1.2rem 0 .15rem}
+.chef p{color:var(--saffron2);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-bottom:1.4rem}
 
-            <div class="tab-content" id="pills-tabContent">
-              <div
-                class="tab-pane fade show active"
-                id="pills-home"
-                role="tabpanel"
-                aria-labelledby="pills-home-tab"
-                tabindex="0"
-              >
-                <div class="menu-card-items row row-cols-1 row-cols-lg-2">
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/1.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
+/* TESTIMONIALS */
+.testi-sec{background:var(--cream2)}
+.testi-viewport{overflow:hidden;border-radius:28px}
+.testi-track{display:flex;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.testi{min-width:100%;background:#fff;padding:clamp(2.4rem,5vw,3.6rem);text-align:center}
+.testi .stars{color:var(--saffron);letter-spacing:.35em;font-size:1.05rem}
+.testi blockquote{font-family:'Fraunces',serif;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;max-width:760px;margin:1.2rem auto 1.8rem;font-style:italic}
+.testi img{width:74px;height:74px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:3px solid var(--saffron)}
+.testi b{display:block}
+.testi span{color:var(--muted);font-size:.9rem}
+.testi-nav{display:flex;gap:.7rem;justify-content:center;margin-top:1.6rem}
+.testi-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;transition:.3s}
+.testi-nav button:hover{background:var(--saffron);border-color:var(--saffron)}
 
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/2.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
+/* FOOTER */
+footer{background:var(--ink);color:rgba(250,246,238,.78);padding:5rem 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:2.6rem;padding-bottom:3.5rem}
+footer h3{color:var(--cream);font-size:1.25rem;margin-bottom:1.2rem}
+footer ul{list-style:none;display:grid;gap:.65rem}
+footer ul a:hover{color:var(--saffron)}
+.footer-brand p{margin:1rem 0 1.4rem;max-width:300px}
+.socials{display:flex;gap:.7rem}
+.socials a{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(250,246,238,.3);display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:.3s}
+.socials a:hover{background:var(--saffron);color:#241503;border-color:var(--saffron);transform:translateY(-3px)}
+.news-form{display:flex;gap:.6rem;margin-top:1rem}
+.news-form input{flex:1;min-width:0;font:inherit;padding:.85rem 1.05rem;border-radius:999px;border:1.5px solid rgba(250,246,238,.25);background:rgba(250,246,238,.06);color:var(--cream)}
+.news-form input::placeholder{color:rgba(250,246,238,.45)}
+.news-form button{flex:none}
+.footer-bottom{border-top:1px solid rgba(250,246,238,.14);padding:1.5rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+.to-top{position:fixed;right:1.3rem;bottom:1.3rem;z-index:40;width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--saffron);color:#241503;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:.35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
 
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/3.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
+@media(max-width:980px){
+  .features-grid{grid-template-columns:1fr}
+  .about-grid,.reserve-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .chefs-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-badge{display:none}
+  .about-media img.small{right:.6rem}
+}
+@media(max-width:760px){
+  .nav-links{position:fixed;inset:0;background:rgba(22,16,9,.97);flex-direction:column;align-items:center;justify-content:center;
+    gap:1.7rem;font-size:1.3rem;opacity:0;pointer-events:none;transition:opacity .35s}
+  .nav-links.open{opacity:1;pointer-events:auto}
+  .nav-links a{font-family:'Fraunces',serif;font-size:1.6rem}
+  .burger{display:block}
+  .nav .btn{display:none}
+  form.book{grid-template-columns:1fr}
+  .dish img{width:84px;height:84px}
+  .footer-grid{grid-template-columns:1fr}
+  .chefs-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .hero-content{padding-top:7.5rem}
+}
+</style>
+</head>
+<body>
 
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/4.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Hossain's Restaurant home">
+      <span class="mark">H</span>
+      <span>Hossain's<small>Restaurant · Lalbagh</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#testimonial">Testimonial</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#booking">Book a Table</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/5.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/6.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/7.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/8.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/9.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/10.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="tab-pane fade"
-                id="pills-profile"
-                role="tabpanel"
-                aria-labelledby="pills-profile-tab"
-                tabindex="0"
-              >
-                <div class="menu-card-items row row-cols-1 row-cols-lg-2">
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/1.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/2.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/3.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/4.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/5.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/6.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/7.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/8.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="tab-pane fade"
-                id="pills-contact"
-                role="tabpanel"
-                aria-labelledby="pills-contact-tab"
-                tabindex="0"
-              >
-                <div class="menu-card-items row row-cols-1 row-cols-lg-2">
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/1.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/2.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/3.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/4.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/5.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="menu-item col d-flex justify-content-center py-2">
-                    <img class="img-thumbnail" src="assets/images/6.jpeg" alt="" />
-                    <div class="">
-                      <div class="menu-item-text d-flex justify-content-between">
-                        <h3 class="fs-5 align-self-center ps-2 ps-md-5 trd-text">Chicken Burger</h3>
-                        <h2 class="fs-3 align-self-center fst-text">$110</h2>
-                      </div>
-                      <p class="ps-2 ps-md-5 mb-1 align-self-center text-start">
-                        Lorem ipsum dolor sit amet consectetur.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-          <div class="contact d-flex flex-wrap flex-md-nowrap my-5 py-5">
-            <div class="contact-img w-100">
-              <img class="img-fluid w-100 h-100" src="assets/images/BG.jpg" alt="" />
-            </div>
-
-            <div class="contact-form-info w-100 p-4">
-              <!-- Food Menu -->
-              <h4 class="pt-4 snd-text">Reservation</h4>
-              <h2 class="trd-text fs-1 mt-2 mb-5">Book A Table Online</h2>
-
-              <form class="">
-                <div class="mb-3">
-                  <input type="text" class="form-control py-3 w-100 mx-auto" placeholder="Your Name" />
-                </div>
-
-                <div class="mb-3">
-                  <input type="email" class="form-control py-3 w-100 mx-auto" placeholder="Your Email" />
-                </div>
-
-                <select class="form-select py-3 mb-3" aria-label="select example">
-                  <option selected>How Many People</option>
-                  <option value="1">One</option>
-                  <option value="2">Two</option>
-                  <option value="3">Three</option>
-                  <option value="4">Four</option>
-                  <option value="5">Five</option>
-                </select>
-
-                <div class="mb-3">
-                  <textarea
-                    name="message"
-                    id=""
-                    rows="4"
-                    class="ps-2 py-2 w-100 d-block mx-auto border border-0"
-                    placeholder="Message Your Special Request"
-                  ></textarea>
-                </div>
-
-                <button type="submit" class="my-btn btn-primary w-100 py-3 border-0 mb-4 fst-text">BOOK NOW</button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <!-- Team Members -->
-        <section id="team">
-          <div class="member-text pb-4 text-center">
-            <h4 class="pt-4 snd-text">Team Members</h4>
-            <h2 class="trd-text fs-1">Our Master Chefs</h2>
-          </div>
-
-          <div class="members row row-cols-1 row-cols-md-3 row-cols-lg-4 justify-content-center px-3">
-            <div class="col member-card text-center">
-              <img class="rounded-circle img-fluid" src="assets/images/chef/Chef1.jpg" alt="" />
-              <h5 class="pt-2 trd-text">Full Name</h5>
-              <p class="fst-text">Designation</p>
-            </div>
-
-            <div class="col member-card text-center">
-              <img class="rounded-circle img-fluid" src="assets/images/chef/Chef2.jpg" alt="" />
-              <h5 class="pt-2 trd-text">Full Name</h5>
-              <p class="fst-text">Designation</p>
-            </div>
-
-            <div class="col member-card text-center">
-              <img class="rounded-circle img-fluid" src="assets/images/chef/Chef3.jpg" alt="" />
-              <h5 class="pt-2 trd-text">Full Name</h5>
-              <p class="fst-text">Designation</p>
-            </div>
-
-            <div class="col member-card text-center">
-              <img class="rounded-circle img-fluid" src="assets/images/chef/Chef4.jpg" alt="" />
-              <h5 class="pt-2 trd-text">Full Name</h5>
-              <p class="fst-text">Designation</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Testimonial -->
-        <section id="feedback">
-          <div class="testimonial-text pb-4 text-center mt-5">
-            <h4 class="pt-4 snd-text">Testimonial</h4>
-            <h2 class="fs-1 trd-text">Our Clients Say!!!</h2>
-          </div>
-
-          <!-- Slick Slider -->
-          <div class="testimonial pb-5">
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients1.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients2.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients3.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients4.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients5.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients5.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card p-4">
-              <div class="">
-                <i class="fa-solid fa-quote-left fs-1"></i>
-                <p class="pt-3">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Vitae corrupti dolores repudiandae
-                  laudantium nulla nemo
-                </p>
-              </div>
-              <div class="d-flex">
-                <img class="rounded-circle" src="assets/images/clients/clients6.jpg" alt="Client Photo" />
-                <div class="ps-3">
-                  <h4>Client Name</h4>
-                  <p>Profession</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_1600,h_1000,c_fill/restaurant/food-8" alt="Smoky tandoori chicken served on a platter" fetchpriority="high"></div>
+    <div class="hero-slide"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_1600,h_1000,c_fill/restaurant/food-1" alt="Colourful chicken stir-fry with peppers and herbs" loading="lazy"></div>
+    <div class="hero-slide"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_1600,h_1000,c_fill/restaurant/food-5" alt="Creamy palak curry in a traditional karahi" loading="lazy"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow">Welcome to Hossain's Restaurant</span>
+      <h1>Real Bangladeshi flavour, <em>cooked with love.</em></h1>
+      <p>From fragrant kacchi biryani to smoky tandoori kebab and slow-cooked beef bhuna — every plate in our Lalbagh kitchen is made fresh, the way it should be.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#booking">Book a Table →</a>
+        <a class="btn ghost" href="#menu">Explore the Menu</a>
       </div>
     </div>
-    <!-- Footer -->
-    <footer>
-      <div class="container">
-        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 pt-5">
-          <div class="col py-3">
-            <h3 class="pb-2 snd-text fs-2">Company</h3>
-            <ul class="company fst-text">
-              <li>
-                <i class="fa-solid fa-angle-right py-2"></i> <a class="ps-2 text-decoration-none" href="">About Us</a>
-              </li>
-              <li>
-                <i class="fa-solid fa-angle-right py-2"></i> <a class="ps-2 text-decoration-none" href="">Contact Us</a>
-              </li>
-              <li>
-                <i class="fa-solid fa-angle-right py-2"></i>
-                <a class="ps-2 text-decoration-none" href="">Reservation</a>
-              </li>
-              <li>
-                <i class="fa-solid fa-angle-right py-2"></i>
-                <a class="ps-2 text-decoration-none" href="">Privacy Policy</a>
-              </li>
-              <li>
-                <i class="fa-solid fa-angle-right py-2"></i>
-                <a class="ps-2 text-decoration-none" href="">Terms & Condition</a>
-              </li>
-            </ul>
-          </div>
-          <div class="col py-3">
-            <h3 class="pb-2 snd-text fs-2">Contact</h3>
-            <ul class="">
-              <li class="fst-text"><i class="fa-solid fa-location-dot pe-2 py-2"></i> Lalbagh, Dhaka Bangladesh</li>
-              <li class="fst-text"><i class="fa-solid fa-phone pe-2 py-2"></i> 01234 - 567890</li>
-              <li class="fst-text"><i class="fa-solid fa-envelope pe-2 py-2"></i> hossainsrestaurant@.com</li>
-            </ul>
+  </div>
+  <div class="hero-badge"><b>15+</b><span>Years of flavour</span></div>
+  <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slides"></div>
+</section>
 
-            <ul class="d-flex gap-3 social-icon">
-              <li class="p-2 rounded-circle">
-                <a href="https://x.com/?lang=en" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-              </li>
-              <li class="p-2 rounded-circle">
-                <a href="https://www.facebook.com/md.reyaan.399" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-              </li>
-              <li class="p-2 rounded-circle">
-                <a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-              </li>
-              <li class="p-2 rounded-circle">
-                <a href="https://www.linkedin.com/in/hossain-uddin-805a872ba/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-              </li>
-            </ul>
-          </div>
-          <div class="col py-3">
-            <h3 class="pb-2 snd-text fs-2">Opening</h3>
-            <ul class="list-unstyled">
-              <li><h4 class="fst-text">Monday - Saturday</h4></li>
-              <li class="fst-text mb-3">09AM - 09PM</li>
-              <li><h4 class="fst-text">Sunday</h4></li>
-              <li class="fst-text">10AM - 08PM</li>
-            </ul>
-          </div>
-          <div class="col py-3">
-            <h3 class="pb-2 snd-text fs-2">Newsletter</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti, illo?</p>
+<!-- FEATURES -->
+<div class="wrap features">
+  <div class="features-grid">
+    <article class="feature reveal"><div class="icon">👨‍🍳</div><h3>Master Chefs</h3><p>Seasoned chefs who know exactly how a proper bhuna, kebab and biryani should taste — no shortcuts, ever.</p></article>
+    <article class="feature reveal"><div class="icon">🍽️</div><h3>Quality Food</h3><p>Fresh ingredients every morning, hand-ground spices and recipes refined over fifteen years of service.</p></article>
+    <article class="feature reveal"><div class="icon">🕐</div><h3>Open Every Day</h3><p>Hungry early or late? Our kitchen serves from morning to night, seven days a week, in the heart of Lalbagh.</p></article>
+  </div>
+</div>
 
-            <form action="" class="d-flex flex-warp">
-              <input class="py-3 px-4" type="email" placeholder="Your email" />
-              <input class="py-3 px-3 my-btn trd-text" type="submit" value="SIGNUP" />
-            </form>
-          </div>
-        </div>
-        <hr class="mt-5" />
-        <div class="text-center pb-4">&copy; Hossain's Restaurant, 2024 Hossain Uddin Ahamad. All rights reserved.</div>
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img class="main" src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_jpg,q_72,w_820,h_902,c_fill/restaurant/about" alt="Inside Hossain's Restaurant — warm dining space and signature dishes" loading="lazy">
+      <img class="small" src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_500,h_500,c_fill/restaurant/food-3" alt="A signature dish plated fresh from the kitchen" loading="lazy">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>Welcome to <em>Hossain's Restaurant</em></h2>
+      <p>Tucked into the old streets of Lalbagh, Dhaka, our restaurant began with one simple promise: food that tastes like home, served like a celebration. Fifteen years on, families still gather around our tables for the same kacchi, kebab and bhuna they grew up loving.</p>
+      <p>Every dish is cooked to order — rice steamed slow in sealed handis, kebabs kissed by real charcoal, curries simmered until the oil rises. That patience is our secret ingredient.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="15">0</b><span>Years of Experience</span></div>
+        <div class="stat"><b data-count="50">0</b><span>Popular Dishes</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Master Chefs</span></div>
       </div>
-    </footer>
+      <a class="btn" href="#menu">See What's Cooking</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Slick Slider -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-    <script>
-      $(".testimonial").slick({
-        centerMode: true,
-        centerPadding: "20px",
-        slidesToShow: 3,
-        responsive: [
-          {
-            breakpoint: 1400,
-            settings: {
-              arrows: false,
-              centerMode: true,
-              centerPadding: "20px",
-              slidesToShow: 3,
-            },
-          },
-          {
-            breakpoint: 950,
-            settings: {
-              arrows: false,
-              centerMode: true,
-              centerPadding: "20px",
-              slidesToShow: 2,
-            },
-          },
-          {
-            breakpoint: 700,
-            settings: {
-              arrows: false,
-              centerMode: true,
-              centerPadding: "20px",
-              slidesToShow: 1,
-            },
-          },
-        ],
-      });
-    </script>
+<!-- MENU -->
+<section class="section menu-sec" id="menu">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Food Menu</span>
+      <h2>Most Popular Items</h2>
+      <p>Breakfast, lunch or dinner — pick your moment, we'll bring the flavour.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+      <button class="tab active" data-tab="breakfast" role="tab" aria-selected="true"><small>Popular</small>Breakfast</button>
+      <button class="tab" data-tab="lunch" role="tab" aria-selected="false"><small>Special</small>Lunch</button>
+      <button class="tab" data-tab="dinner" role="tab" aria-selected="false"><small>Lovely</small>Dinner</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="menu-note">Prices include VAT. Ask our team about today's chef's special and family platters.</p>
+  </div>
+</section>
 
-    <!-- Bootstrap -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-      crossorigin="anonymous"
-    ></script>
-    <!-- Main JS -->
-    <script src="assets/js/main.js"></script>
-  </body>
+<!-- RESERVATION -->
+<section class="section" id="booking">
+  <div class="wrap reserve-grid">
+    <figure class="reserve-media reveal">
+      <img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_900,h_1150,c_fill/restaurant/food-8" alt="Tandoori platter ready to serve" loading="lazy">
+      <figcaption><b>Your table is waiting</b><span>Family dinners, adda with friends, or a quiet meal for two.</span></figcaption>
+    </figure>
+    <div class="reserve-copy reveal">
+      <span class="eyebrow">Reservation</span>
+      <h2>Book a Table Online</h2>
+      <p>Tell us when you're coming and how many seats you need — we'll keep the handi hot and the table ready.</p>
+      <form class="book" id="bookForm" novalidate>
+        <div class="field"><label for="bkName">Your Name</label><input id="bkName" name="name" type="text" placeholder="e.g. Rahim Uddin" required></div>
+        <div class="field"><label for="bkPhone">Phone</label><input id="bkPhone" name="phone" type="tel" placeholder="01XXXXXXXXX" required></div>
+        <div class="field"><label for="bkDate">Date</label><input id="bkDate" name="date" type="date" required></div>
+        <div class="field"><label for="bkTime">Time</label><input id="bkTime" name="time" type="time" required></div>
+        <div class="field full"><label for="bkPeople">How Many People</label>
+          <select id="bkPeople" name="people"><option>One</option><option selected>Two</option><option>Three</option><option>Four</option><option>Five</option><option>Six or more (family table)</option></select></div>
+        <div class="field full"><label for="bkNote">Special Request (optional)</label><textarea id="bkNote" name="note" rows="3" placeholder="Window seat, less spicy, birthday cake…"></textarea></div>
+        <div class="field full"><button class="btn" type="submit" style="justify-content:center">Book Now →</button></div>
+      </form>
+      <div class="form-msg" id="bookMsg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEFS -->
+<section class="section" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Team Members</span>
+      <h2>Our Master Chefs</h2>
+      <p>The hands behind the flavour — decades of craft in every plate.</p>
+    </div>
+    <div class="chefs-grid">
+      <article class="chef reveal"><div class="ph"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_600,h_600,c_fill,g_face/restaurant/chef-1" alt="Head chef of Hossain's Restaurant" loading="lazy"></div><h3>Head Chef</h3><p>Biryani &amp; Bhuna Specialist</p></article>
+      <article class="chef reveal"><div class="ph"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_600,h_600,c_fill,g_face/restaurant/chef-2" alt="Tandoor chef at work" loading="lazy"></div><h3>Tandoor Chef</h3><p>Kebab &amp; Naan Master</p></article>
+      <article class="chef reveal"><div class="ph"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_600,h_600,c_fill,g_face/restaurant/chef-3" alt="Curry chef plating a dish" loading="lazy"></div><h3>Curry Chef</h3><p>Homestyle Curry Expert</p></article>
+      <article class="chef reveal"><div class="ph"><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_600,h_600,c_fill,g_face/restaurant/chef-4" alt="Dessert and drinks chef" loading="lazy"></div><h3>Dessert Chef</h3><p>Sweets &amp; Borhani</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-sec" id="testimonial">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Testimonial</span>
+      <h2>Our Clients Say</h2>
+      <p>Real words from the people who eat with us.</p>
+    </div>
+    <div class="testi-viewport reveal">
+      <div class="testi-track" id="testiTrack">
+        <article class="testi"><div class="stars">★★★★★</div><blockquote>"The kacchi here tastes like old Dhaka itself — fragrant rice, melt-in-the-mouth mutton. This is our family's Friday ritual now."</blockquote><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_200,h_200,c_fill,g_face/restaurant/client-1" alt="Happy guest portrait" loading="lazy"><b>A Happy Guest</b><span>Regular since 2019 · Lalbagh</span></article>
+        <article class="testi"><div class="stars">★★★★★</div><blockquote>"Booked a table for twelve on a busy evening and everything arrived hot, together, and delicious. The beef bhuna is unforgettable."</blockquote><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_200,h_200,c_fill,g_face/restaurant/client-2" alt="Happy guest portrait" loading="lazy"><b>Family Dinner Host</b><span>Weekend guest · Dhanmondi</span></article>
+        <article class="testi"><div class="stars">★★★★★</div><blockquote>"Smoky kebab, soft naan, and borhani that cools everything down perfectly. Best tandoor in the old town, easily."</blockquote><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_200,h_200,c_fill,g_face/restaurant/client-3" alt="Happy guest portrait" loading="lazy"><b>Kebab Lover</b><span>Foodie · Old Dhaka</span></article>
+        <article class="testi"><div class="stars">★★★★★</div><blockquote>"Clean, warm, and the staff treat you like family. Their breakfast paratha and dal fry start my day right."</blockquote><img src="https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_200,h_200,c_fill,g_face/restaurant/client-4" alt="Happy guest portrait" loading="lazy"><b>Morning Regular</b><span>Breakfast guest · Azimpur</span></article>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button id="testiPrev" aria-label="Previous testimonial">←</button>
+      <button id="testiNext" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#home"><span class="mark">H</span><span>Hossain's<small>Restaurant · Lalbagh</small></span></a>
+        <p>Homestyle Bangladeshi cooking in the heart of old Dhaka — fresh, generous and made with love since day one.</p>
+        <div class="socials">
+          <a href="#home" aria-label="Facebook">f</a><a href="#home" aria-label="Instagram">◎</a><a href="#home" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#booking">Reservation</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#team">Our Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>📍 Lalbagh, Dhaka, Bangladesh</li>
+          <li>🕐 Mon – Sat: 9 AM – 9 PM</li>
+          <li>🕐 Sunday: 10 AM – 8 PM</li>
+          <li><a href="#booking">🍽️ Book a table online</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Newsletter</h3>
+        <p>Seasonal menus, chef's specials and family offers — once in a while, never spam.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" id="newsEmail" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn" type="submit">Join</button>
+        </form>
+        <div class="form-msg" id="newsMsg" role="status" style="margin-top:1rem"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hossain's Restaurant · Hossain Uddin Ahamad. All rights reserved.</span>
+      <span>Made with ❤️ in Lalbagh, Dhaka</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const CLD = "https://res.cloudinary.com/mt4jgqbx/image/upload/f_auto,q_auto,w_400,h_400,c_fill/restaurant/";
+const MENU = {
+  breakfast: [
+    ["Paratha & Dal Fry", 120, "Flaky layered paratha with slow-cooked dal and a green chilli kick.", "food-2", "Morning favourite"],
+    ["Beef Tehari Breakfast", 220, "Fragrant mustard-oil rice with tender beef — old Dhaka's beloved start.", "food-4", ""],
+    ["Chicken Soup & Naan", 180, "Clear, peppery chicken soup with a soft butter naan for dipping.", "food-6", ""],
+    ["Egg Bhurji Platter", 150, "Spiced scrambled eggs, paratha and a cup of doodh cha.", "food-7", ""],
+    ["Khichuri & Begun Bhaja", 170, "Comforting mung dal khichuri with crisp fried brinjal.", "food-9", ""],
+    ["Chicken Burger", 250, "Crispy fried chicken, house sauce and fresh salad in a toasted bun.", "food-10", "Kids love it"],
+    ["Halim Bowl", 200, "Slow-stirred beef and lentil halim, finished with ginger and lemon.", "food-3", ""],
+    ["Doodh Cha & Toast", 80, "Thick milk tea with buttered toast — simple, perfect.", "food-5", ""]
+  ],
+  lunch: [
+    ["Mutton Kacchi Biryani", 450, "Sealed-handi kacchi with saffron rice, potato and borhani on the side.", "food-4", "Signature"],
+    ["Chicken Biryani", 320, "Fragrant polao rice layered with spiced chicken and crispy onions.", "food-2", ""],
+    ["Beef Bhuna & Polao", 380, "Dark, rich beef bhuna cooked down for hours, with ghee polao.", "food-9", "Chef's pride"],
+    ["Chicken Roast Platter", 350, "Old-Dhaka style chicken roast with polao, salad and firni.", "food-8", ""],
+    ["Palak Paneer & Naan", 280, "Creamy spinach curry swirled with fresh cream, butter naan.", "food-5", "Vegetarian"],
+    ["Chicken Stir-Fry", 300, "Wok-tossed chicken, peppers and onions with a herby finish.", "food-1", ""],
+    ["Morog Polao", 340, "Delicate chicken polao with egg, kebab and salad — a classic.", "food-6", ""],
+    ["Beef Tehari", 300, "Mustard-oil tehari with beef, potato and green chilli heat.", "food-10", ""]
+  ],
+  dinner: [
+    ["Tandoori Chicken (Half)", 420, "Charcoal-smoked tandoori with onion, lemon and mint chutney.", "food-8", "From the tandoor"],
+    ["Beef Seekh Kebab", 360, "Hand-minced beef kebab, smoky and juicy, with naan.", "food-3", ""],
+    ["Chicken Tikka Kebab", 330, "Yoghurt-marinated tikka pieces grilled over real charcoal.", "food-1", ""],
+    ["Mutton Rezala & Naan", 480, "Silky white rezala gravy, tender mutton, butter naan.", "food-9", "Signature"],
+    ["Family Kacchi (Serves 4)", 1600, "A full handi of mutton kacchi with borhani and salad for the table.", "food-4", "Family"],
+    ["Grill Platter", 950, "Tandoori, tikka and seekh kebab together — made for sharing.", "food-10", "Sharing"],
+    ["Chicken Chaap & Luchi", 320, "Rich chicken chaap with puffy luchi, an evening classic.", "food-6", ""],
+    ["Firni & Borhani Combo", 150, "Chilled firni and spicy borhani to finish the meal right.", "food-7", "Dessert"]
+  ]
+};
+const grid = document.getElementById('menuGrid');
+function renderMenu(key){
+  grid.innerHTML = MENU[key].map(([name,price,desc,img,tag]) => `
+    <article class="dish">
+      <img src="${CLD}${img}" alt="${name}" loading="lazy" width="104" height="104">
+      <div style="flex:1;min-width:0">
+        <h3>${name}<span class="dots"></span><span class="price">৳${price}</span></h3>
+        <p>${desc}</p>${tag ? `<span class="tag">${tag}</span>` : ''}
+      </div>
+    </article>`).join('');
+}
+renderMenu('breakfast');
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+    renderMenu(tab.dataset.tab);
+  });
+});
+
+/* Header + back to top */
+const header = document.getElementById('header'), toTop = document.getElementById('toTop');
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 40);
+  toTop.classList.toggle('show', scrollY > 600);
+}, {passive:true});
+toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+/* Mobile menu */
+const burger = document.getElementById('burger'), navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open'); burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false'); document.body.style.overflow = '';
+}));
+
+/* Hero slider */
+const slides = [...document.querySelectorAll('.hero-slide')], dotsBox = document.getElementById('heroDots');
+let cur = 0, timer;
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.setAttribute('aria-label', 'Show slide ' + (i+1));
+  if (i === 0) d.classList.add('active');
+  d.addEventListener('click', () => { go(i); restart(); });
+  dotsBox.appendChild(d);
+});
+const dots = [...dotsBox.children];
+function go(i){
+  slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+  cur = (i + slides.length) % slides.length;
+  slides[cur].classList.add('active'); dots[cur].classList.add('active');
+}
+function restart(){ clearInterval(timer); timer = setInterval(() => go(cur+1), 5500); }
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+
+/* Testimonials */
+const track = document.getElementById('testiTrack');
+let tCur = 0; const tCount = track.children.length;
+function tGo(i){ tCur = (i + tCount) % tCount; track.style.transform = `translateX(-${tCur*100}%)`; }
+document.getElementById('testiPrev').addEventListener('click', () => tGo(tCur-1));
+document.getElementById('testiNext').addEventListener('click', () => tGo(tCur+1));
+setInterval(() => tGo(tCur+1), 7000);
+
+/* Reveal + counters */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count, t0 = performance.now();
+    (function tick(t){ const p = Math.min((t-t0)/1400, 1);
+      el.textContent = Math.round(target * p) + (p === 1 ? '+' : '');
+      if (p < 1) requestAnimationFrame(tick); })(t0);
+  });
+  io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Forms (front-end demo) */
+document.getElementById('bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('bkName').value.trim();
+  const date = document.getElementById('bkDate').value;
+  const people = document.getElementById('bkPeople').value;
+  const msg = document.getElementById('bookMsg');
+  if (!name || !date) { msg.textContent = 'Please add your name and a date so we can hold your table.'; msg.classList.add('show'); return; }
+  msg.textContent = `Thank you, ${name}! Your table for ${people.toLowerCase()} on ${date} is noted — we'll confirm shortly. (Demo form: no booking was sent.)`;
+  msg.classList.add('show'); e.target.reset();
+});
+document.getElementById('newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = document.getElementById('newsMsg');
+  msg.textContent = 'Welcome to the table! You are on the list. (Demo form.)';
+  msg.classList.add('show'); e.target.reset();
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
 </html>
